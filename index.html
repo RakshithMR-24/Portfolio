@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakshith M.R. | Cybersecurity & Digital Forensics Specialist</title>
+    <meta name="description" content="Cybersecurity and Digital Forensics specialist with expertise in threat analysis, digital forensics, and cloud security. M.Sc. Cyber Security student at NFSU Chennai.">
+    <meta name="keywords" content="cybersecurity, digital forensics, threat analysis, network security, cloud security, Rakshith M.R.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'obsidian': '#0a0a0f',
+                        'electric-blue': '#00f3ff',
+                        'forensic-green': '#00ff9d',
+                        'cyber-gray': '#1a1a24',
+                        'terminal-text': '#e0e0e0'
+                    },
+                    fontFamily: {
+                        'mono': ['Roboto Mono', 'monospace'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            'from': { 'box-shadow': '0 0 5px #00f3ff, 0 0 10px #00f3ff' },
+                            'to': { 'box-shadow': '0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 30px #00f3ff' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        ::selection {
+            background-color: rgba(0, 243, 255, 0.3);
+            color: #ffffff;
+        }
+        .terminal-border {
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            position: relative;
+        }
+        .terminal-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00f3ff, #00ff9d, #00f3ff);
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .terminal-border:hover::before {
+            opacity: 0.3;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00f3ff, #00ff9d);
+        }
+        .cert-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        .cert-badge::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-obsidian text-terminal-text font-sans overflow-x-hidden">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-sm border-b border-cyber-gray">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-3 h-3 rounded-full bg-electric-blue animate-pulse-slow"></div>
+                    <h1 class="font-mono text-xl font-bold tracking-wider">RAKSHITH_MR</h1>
+                    <div class="w-3 h-3 rounded-full bg-forensic-green animate-pulse-slow" style="animation-delay: 0.5s"></div>
+                </div>
+                <ul id="nav-list" class="flex flex-wrap justify-center gap-6 font-mono text-sm"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="py-16 md:py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-obsidian via-cyber-gray to-obsidian opacity-80"></div>
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-electric-blue/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-forensic-green/5 rounded-full blur-3xl"></div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="font-mono text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-electric-blue to-forensic-green">
+                            Rakshith M.R.
+                        </span>
+                        <br>
+                        <span class="text-2xl md:text-4xl font-normal">Protecting the Digital Frontier</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                        M.Sc. Cyber Security student at NFSU Chennai specializing in Digital Forensics and Threat Analysis.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 mt-12">
+                        <a href="#research" class="px-8 py-3 bg-electric-blue text-obsidian font-mono font-semibold rounded-md hover:bg-electric-blue/90 transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-search mr-2"></i>View Research
+                        </a>
+                        <a href="#contact" class="px-8 py-3 border border-electric-blue text-electric-blue font-mono font-semibold rounded-md hover:bg-electric-blue/10 transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-terminal mr-2"></i>Connect
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Spotlight -->
+        <section id="research" class="py-16 md:py-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex items-center mb-12">
+                        <div class="w-12 h-1 bg-electric-blue mr-4"></div>
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold">Research Spotlight</h2>
+                        <div class="ml-4 px-4 py-1 bg-forensic-green/20 text-forensic-green font-mono text-sm rounded-full">
+                            Featured Case Study
+                        </div>
+                    </div>
+
+                    <div class="terminal-border rounded-xl p-6 md:p-8 bg-cyber-gray/50">
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <div class="lg:w-2/3">
+                                <h3 class="font-mono text-2xl md:text-3xl font-bold mb-4 text-electric-blue">
+                                    True Frame Analyser
+                                </h3>
+                                <div class="flex flex-wrap gap-3 mb-6">
+                                    <span class="px-3 py-1 bg-electric-blue/20 text-electric-blue font-mono text-sm rounded-full">
+                                        <i class="fas fa-trophy mr-1"></i> Best Paper & Presentation
+                                    </span>
+                                    <span class="px-3 py-1 bg-forensic-green/20 text-forensic-green font-mono text-sm rounded-full">
+                                        ICAIDS 2026
+                                    </span>
+                                    <span class="px-3 py-1 bg-purple-500/20 text-purple-300 font-mono text-sm rounded-full">
+                                        Digital Fingerprint Machine Learning
+                                    </span>
+                                    <span class="px-3 py-1 bg-purple-500/20 text-purple-300 font-mono text-sm rounded-full">
+                                        Machine Learning
+                                    </span>
+                                    <span class="px-3 py-1 bg-purple-500/20 text-purple-300 font-mono text-sm rounded-full">
+                                        Image Analysis
+                                    </span>
+                                </div>
+                                <p class="text-gray-300 mb-6 leading-relaxed">
+                                    Advanced deepfake identification system utilizing Forensic features and machine learning for frame-level analysis and extraction. The system employs Random Forest algorithm with confidence scoring system to detect manipulation artifacts in image frames with 85% accuracy.
+                                </p>
+                                
+                                <div class="mb-8">
+                                    <h4 class="font-mono text-xl font-semibold mb-4 text-forensic-green">ML Workflow</h4>
+                                    <div id="workflow-steps" class="space-y-4"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:w-1/3">
+                                <div class="bg-obsidian rounded-lg p-6 border border-cyber-gray">
+                                    <h4 class="font-mono text-lg font-semibold mb-4 text-electric-blue">Key Achievements</h4>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-forensic-green mt-1 mr-3"></i>
+                                            <span>85% detection accuracy on benchmark datasets</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-forensic-green mt-1 mr-3"></i>
+                                            <span>Real-time frame extraction capability</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check text-forensic-green mt-1 mr-3"></i>
+                                            <span>Published in ICAIDS Access Journal</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Technical Vault -->
+        <section id="technical" class="py-16 md:py-20 bg-cyber-gray/30">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex items-center mb-12">
+                        <div class="w-12 h-1 bg-forensic-green mr-4"></div>
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold">The Technical Vault</h2>
+                        <div class="ml-4 px-4 py-1 bg-electric-blue/20 text-electric-blue font-mono text-sm rounded-full">
+                            Categorized Expertise
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="terminal-border rounded-xl p-6 bg-cyber-gray/50">
+                            <div class="flex items-center mb-6">
+                                <div class="w-10 h-10 rounded-lg bg-electric-blue/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-shield-alt text-electric-blue text-xl"></i>
+                                </div>
+                                <h3 class="font-mono text-xl font-bold">Forensic Tools</h3>
+                            </div>
+                            <div id="forensic-tools" class="space-y-3"></div>
+                        </div>
+
+                        <div class="terminal-border rounded-xl p-6 bg-cyber-gray/50">
+                            <div class="flex items-center mb-6">
+                                <div class="w-10 h-10 rounded-lg bg-forensic-green/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-cloud text-forensic-green text-xl"></i>
+                                </div>
+                                <h3 class="font-mono text-xl font-bold">Cloud Security</h3>
+                            </div>
+                            <div id="cloud-security" class="space-y-3"></div>
+                        </div>
+
+                        <div class="terminal-border rounded-xl p-6 bg-cyber-gray/50">
+                            <div class="flex items-center mb-6">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-server text-purple-400 text-xl"></i>
+                                </div>
+                                <h3 class="font-mono text-xl font-bold">Infrastructure</h3>
+                            </div>
+                            <div id="infrastructure" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Journey -->
+        <section id="academic" class="py-16 md:py-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center mb-12">
+                        <div class="w-12 h-1 bg-electric-blue mr-4"></div>
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold">Academic Journey</h2>
+                    </div>
+
+                    <div class="relative">
+                        <div id="timeline" class="space-y-12 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verified Credentials -->
+        <section id="credentials" class="py-16 md:py-20 bg-cyber-gray/30">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex items-center mb-12">
+                        <div class="w-12 h-1 bg-forensic-green mr-4"></div>
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold">Verified Credentials</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div id="cert-badges" class="space-y-6"></div>
+                        
+                        <div class="terminal-border rounded-xl p-8 bg-cyber-gray/50">
+                            <h3 class="font-mono text-2xl font-bold mb-6 text-electric-blue">Certification Highlights</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-lock text-forensic-green mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold mb-1">Advanced Threat Protection</h4>
+                                        <p class="text-gray-400 text-sm">Microsoft Defender for Cloud specialization with focus on cloud workload protection</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-network-wired text-electric-blue mt-1 mr-3"></i>
+                                    <div>
+                                        <h4 class="font-semibold mb-1">Network Security Analysis</h4>
+                                        <p class="text-gray-400 text-sm">Google Cybersecurity Professional Certificate with hands-on incident response training</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Personal Layer -->
+        <section id="personal" class="py-16 md:py-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center mb-12">
+                        <div class="w-12 h-1 bg-electric-blue mr-4"></div>
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold">Beyond the Code</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="terminal-border rounded-xl p-8 bg-cyber-gray/50">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-lg bg-forensic-green/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-table-tennis text-forensic-green text-2xl"></i>
+                                </div>
+                                <h3 class="font-mono text-2xl font-bold">Competitive Sports</h3>
+                            </div>
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                State-level Table Tennis player and National-level football player with tournament experience across India and Nepal. Also actively playing in local Cricket leagues, emphasizing teamwork and strategic thinking.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 bg-forensic-green/20 text-forensic-green font-mono text-sm rounded-full">
+                                    Strategic Mindset
+                                </span>
+                                <span class="px-4 py-2 bg-electric-blue/20 text-electric-blue font-mono text-sm rounded-full">
+                                    Team Leadership
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="terminal-border rounded-xl p-8 bg-cyber-gray/50">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-lg bg-electric-blue/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-utensils text-electric-blue text-2xl"></i>
+                                </div>
+                                <h3 class="font-mono text-2xl font-bold">Personal Interests</h3>
+                            </div>
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                Passionate about Personal Finance management and investment strategies. Food enthusiast with deep appreciation for Indian Cuisine, exploring regional cuisines and culinary traditions.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 bg-purple-500/20 text-purple-300 font-mono text-sm rounded-full">
+                                    Financial Analysis
+                                </span>
+                                <span class="px-4 py-2 bg-yellow-500/20 text-yellow-300 font-mono text-sm rounded-full">
+                                    Culinary Arts
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-20 bg-cyber-gray/30">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="font-mono text-3xl md:text-4xl font-bold mb-4">Connect for Security Consultation</h2>
+                        <p class="text-gray-400 text-lg">Available for research collaborations, security audits, and forensic analysis projects</p>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-6xl mx-auto">
+    
+                        <a href="mailto:rakshithsubrmanya@gmail.com" class="terminal-border rounded-xl p-6 bg-cyber-gray/50 text-center hover:bg-cyber-gray/70 transition-all duration-300 group w-full md:w-1/3">
+                        <div class="w-16 h-16 rounded-full bg-electric-blue/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-envelope text-electric-blue text-2xl"></i>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2">Email</h3>
+                            <p class="text-gray-400 text-xs break-all">rakshithsubrmanya@gmail.com</p>
+                        </a>
+
+                         <a href="https://www.linkedin.com/in/rakshith-m-r-0344a4230/" target="_blank" class="terminal-border rounded-xl p-6 bg-cyber-gray/50 text-center hover:bg-cyber-gray/70 transition-all duration-300 group w-full md:w-1/3">
+                        <div class="w-16 h-16 rounded-full bg-forensic-green/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                             <i class="fab fa-linkedin-in text-forensic-green text-2xl"></i>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2">LinkedIn</h3>
+                            <p class="text-gray-400 text-xs">rakshith-m-r-0344a4230</p>
+                        </a>
+
+                        <a href="https://github.com/RakshithMR-24/" target="_blank" class="terminal-border rounded-xl p-6 bg-cyber-gray/50 text-center hover:bg-cyber-gray/70 transition-all duration-300 group w-full md:w-1/3">
+                        <div class="w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fab fa-github text-purple-400 text-2xl"></i>
+                        </div>
+                        <h3 class="font-mono text-xl font-bold mb-2">GitHub</h3>
+                            <p class="text-gray-400 text-xs">RakshithMR-24</p>
+                        </a>
+
+                    </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Layer
+        const navigationData = [
+            { "label": "Home", "href": "#hero", "icon": "fa-home" },
+            { "label": "Research", "href": "#research", "icon": "fa-search" },
+            { "label": "Technical", "href": "#technical", "icon": "fa-tools" },
+            { "label": "Academic", "href": "#academic", "icon": "fa-graduation-cap" },
+            { "label": "Credentials", "href": "#credentials", "icon": "fa-certificate" },
+            { "label": "Personal", "href": "#personal", "icon": "fa-user" },
+            { "label": "Contact", "href": "#contact", "icon": "fa-envelope" }
+        ];
+
+        const workflowSteps = [
+            { "step": "01", "title": "Frame Extraction", "description": "Extract individual fearures from image using OpenCV model" },
+            { "step": "02", "title": "Meta Data Feature Extraction", "description": "Extraction of Meta data featurres of the image" },
+            { "step": "03", "title": "Forensic Feature extraction and comparision", "description": "Extract the Forensic features like CFA artifacts,Entropy, Clippings, noise inconsistency etc." },
+            { "step": "04", "title": "Random Forest Classification", "description": "Train and Test Random Forest classification to identify and make at lest 300 pair of combinations to check the authenticity" },
+            { "step": "05", "title": "Confidence Score Based Verdict ", "description": "Generate detailed forensic reports with confidence scores" }
+        ];
+
+        const forensicTools = [
+            { "name": "Wireshark", "proficiency": "Intermediate", "icon": "fa-network-wired" },
+            { "name": "Nmap", "proficiency": "Intermediate", "icon": "fa-satellite-dish" },
+            { "name": "Burp Suite", "proficiency": "Beginner", "icon": "fa-bug" },
+            { "name": "Network Miner", "proficiency": "Intermediate", "icon": "fa-server" }
+        ];
+
+        const cloudSecurity = [
+            { "name": "Microsoft Defender for Cloud", "proficiency": "Intermediate", "icon": "fa-shield-alt" },
+            { "name": "Secure Infrastructure", "proficiency": "Beginner", "icon": "fa-cloud" },
+            { "name": "Cloud Workload Protection", "proficiency": "Beginner", "icon": "fa-lock" },
+            { "name": "Compliance Monitoring", "proficiency": "Intermediate", "icon": "fa-clipboard-check" }
+        ];
+
+        const infrastructure = [
+            { "name": "TCP/IP Stack", "proficiency": "Intermediate", "icon": "fa-project-diagram" },
+            { "name": "SSL/TLS Protocols", "proficiency": "Intermediate", "icon": "fa-lock" },
+            { "name": "Linux Environments", "proficiency": "Intermediate", "icon": "fa-linux" },
+            { "name": "Windows Server", "proficiency": "Intermediate", "icon": "fa-windows" }
+        ];
+
+        const timelineData = [
+            { 
+                "year": "2025 - Present", 
+                "title": "M.Sc. Cyber Security", 
+                "institution": "National Forensic Sciences University, Chennai",
+                "details": "Specialization in Digital Forensics and Threat Analysis. Current CGPA: 8.5",
+                "icon": "fa-graduation-cap"
+            },
+            { 
+                "year": "2021 - 2025", 
+                "title": "B.E. Information Science & Engineering", 
+                "institution": "Visvesvaraya Technological University",
+                "details": "Focus on Network Security and Cryptography. Graduated with distinction CGPA: 8.1",
+                "icon": "fa-university"
+            }
+        ];
+
+        const certifications = [
+            { 
+                "name": "Google Cybersecurity", 
+                "issuer": "Google Professional Certificate",
+                "date": "2026",
+                "icon": "fa-google",
+                "color": "bg-blue-500/20",
+                "textColor": "text-blue-400"
+            },
+            { 
+                "name": "Microsoft Defender for Cloud", 
+                "issuer": "Microsoft Security",
+                "date": "2026",
+                "icon": "fa-microsoft",
+                "color": "bg-green-500/20",
+                "textColor": "text-green-400"
+            }
+        ];
+
+        const footerLinks = [
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Terms of Service", "href": "#terms" },
+            { "label": "Security Disclosure", "href": "#disclosure" },
+            { "label": "Research Papers", "href": "#papers" }
+        ];
+
+        // Render Functions
+        function renderNavigation(items) {
+            return items.map(item => `
+                <li>
+                    <a href="${item.href}" class="flex items-center space-x-2 text-gray-400 hover:text-electric-blue transition-colors duration-300 group">
+                        <i class="fas ${item.icon} text-sm group-hover:scale-110 transition-transform duration-300"></i>
+                        <span>${item.label}</span>
+                    </a>
+                </li>
+            `).join("");
+        }
+
+        function renderWorkflowSteps(steps) {
+            return steps.map(step => `
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-lg bg-electric-blue/20 flex items-center justify-center mr-4">
+                        <span class="font-mono font-bold text-electric-blue">${step.step}</span>
+                    </div>
+                    <div>
+                        <h5 class="font-mono font-semibold text-lg mb-1">${step.title}</h5>
+                        <p class="text-gray-400 text-sm">${step.description}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderToolList(tools) {
+            return tools.map(tool => `
+                <div class="flex items-center justify-between p-3 rounded-lg bg-obsidian/50 hover:bg-obsidian/70 transition-colors duration-300">
+                    <div class="flex items-center">
+                        <i class="fas ${tool.icon} text-electric-blue mr-3"></i>
+                        <span class="font-medium">${tool.name}</span>
+                    </div>
+                    <span class="font-mono text-xs px-3 py-1 rounded-full ${tool.proficiency === 'Expert' ? 'bg-forensic-green/20 text-forensic-green' : 'bg-electric-blue/20 text-electric-blue'}">
+                        ${tool.proficiency}
+                    </span>
+                </div>
+            `).join("");
+        }
+
+        function renderTimeline(items) {
+            return items.map(item => `
+                <div class="timeline-item relative pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-electric-blue flex items-center justify-center">
+                        <i class="fas ${item.icon} text-obsidian"></i>
+                    </div>
+                    <div class="bg-cyber-gray/50 rounded-xl p-6 border border-cyber-gray">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
+                            <h3 class="font-mono text-xl font-bold text-electric-blue">${item.title}</h3>
+                            <span class="font-mono text-forensic-green bg-forensic-green/20 px-3 py-1 rounded-full text-sm mt-2 md:mt-0">${item.year}</span>
+                        </div>
+                        <h4 class="font-semibold text-lg mb-2">${item.institution}</h4>
+                        <p class="text-gray-400">${item.details}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderCertifications(certs) {
+            return certs.map(cert => `
+                <div class="cert-badge ${cert.color} rounded-xl p-6 border border-cyber-gray">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-lg ${cert.color} flex items-center justify-center mr-4">
+                            <i class="fab ${cert.icon} ${cert.textColor} text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-mono text-xl font-bold">${cert.name}</h3>
+                            <p class="text-gray-400 text-sm">${cert.issuer}</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-mono text-sm ${cert.textColor}">Issued ${cert.date}</span>
+                        <i class="fas fa-check-circle ${cert.textColor}"></i>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderFooterLinks(links) {
+            return links.map(link => `
+                <li>
+                    <a href="${link.href}" class="text-gray-500 hover:text-electric-blue transition-colors duration-300">
+                        ${link.label}
+                    </a>
+                </li>
+            `).join("");
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render navigation
+            document.getElementById('nav-list').innerHTML = renderNavigation(navigationData);
+            
+            // Render workflow steps
+            document.getElementById('workflow-steps').innerHTML = renderWorkflowSteps(workflowSteps);
+            
+            // Render technical sections
+            document.getElementById('forensic-tools').innerHTML = renderToolList(forensicTools);
+            document.getElementById('cloud-security').innerHTML = renderToolList(cloudSecurity);
+            document.getElementById('infrastructure').innerHTML = renderToolList(infrastructure);
+            
+            // Render timeline
+            document.getElementById('timeline').innerHTML = renderTimeline(timelineData);
+            
+            // Render certifications
+            document.getElementById('cert-badges').innerHTML = renderCertifications(certifications);
+            
+            // Render footer links
+            document.getElementById('footer-links').innerHTML = renderFooterLinks(footerLinks);
+
+            // Smooth scrolling for navigation
+            document.addEventListener('click', function(event) {
+                const link = event.target.closest('a[href^="#"]');
+                if (!link) return;
+                
+                const targetId = link.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    event.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active navigation
+                    document.querySelectorAll('#nav-list a').forEach(navLink => {
+                        navLink.classList.remove('text-electric-blue');
+                        navLink.classList.add('text-gray-400');
+                    });
+                    link.classList.remove('text-gray-400');
+                    link.classList.add('text-electric-blue');
+                }
+            });
+
+            // Terminal-like typing effect for hero
+            const heroText = document.querySelector('#hero h2 span:first-child');
+            if (heroText) {
+                const originalText = heroText.textContent;
+                heroText.textContent = '';
+                let i = 0;
+                const typeWriter = () => {
+                    if (i < originalText.length) {
+                        heroText.textContent += originalText.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                };
+                setTimeout(typeWriter, 1000);
+            }
+
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+</artifact>
